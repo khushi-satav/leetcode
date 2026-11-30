@@ -1,17 +1,19 @@
-class Solution { 
-    public int lengthOfLastWord(String s) { 
+class Solution {
+    public int lengthOfLastWord(String s) {
+        int count = 0;
 
-        String S = s.trim(); 
-        int count = 0; 
+        for (int i = s.length() - 1; i >= 0; i--) {
 
-        for(int i = S.length() - 1; i >= 0; i--) { 
-            if(S.charAt(i) != ' ') { 
-                count++; 
-            } else { 
-                break; 
+            if (s.charAt(i) == ' ') {
+                if (count > 0) {
+                    break;
+                }
             } 
-        } 
+            else {
+                count++;
+            }
+        }
 
-        return count; 
-    } 
+        return count;
+    }
 }
